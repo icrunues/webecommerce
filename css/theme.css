@@ -1,0 +1,76 @@
+/* ==========================================================================
+   AREA DE PERSONALIZACAO #1: IDENTIDADE VISUAL BRUTALISTA (ROXO & DOURADO)
+   ==========================================================================
+   Estetica brutalista-editorial inspirada em alto contraste:
+   fundo ameixa/roxo texturizado + ouro envelhecido + bordas secas.
+   ========================================================================== */
+
+:root {
+  /* --- Paleta Principal (Ameixa Profundo + Ouro Brutalista) --- */
+  --color-primary: #e5b832;         /* Ouro vibrante (botoes CTA e destaques) */
+  --color-primary-hover: #f3ca4d;   /* Ouro mais claro no hover */
+  --color-primary-soft: rgba(229, 184, 50, 0.14);
+  --color-accent: #d9468f;          /* Magenta queimado para detalhes */
+  --color-success: #34d399;         /* Verde tecnico para estoque/status */
+  --color-warning: #fbbf24;         /* Estrelas de avaliacao */
+  --color-danger: #f87171;          /* Alertas e badges de oferta */
+
+  /* --- Superficies e Textos (Tema Padrao: Roxo Brutalista Escuro) --- */
+  --bg-body: #19071a;
+  --bg-surface: #120414;
+  --bg-surface-alt: #240b26;
+  --bg-header: rgba(18, 4, 20, 0.94);
+  --text-main: #f6f1e9;
+  --text-muted: #cbb6cc;
+  --text-inverse: #140516;          /* Texto escuro sobre botoes dourados */
+  --border-color: rgba(229, 184, 50, 0.42);
+  --border-strong: #e5b832;
+
+  /* --- Tipografia Editorial + Brutalista + Monospace --- */
+  --font-sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cinzel", "Georgia", serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* --- Geometria Brutalista (cantos secos e sombras duras) --- */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 2px;
+
+  --shadow-sm: 3px 3px 0px rgba(229, 184, 50, 0.25);
+  --shadow-md: 5px 5px 0px rgba(229, 184, 50, 0.42);
+  --shadow-lg: 8px 8px 0px rgba(229, 184, 50, 0.55);
+
+  /* --- Fundo Atmosferico do Hero --- */
+  --hero-gradient:
+    radial-gradient(circle at 20% 20%, rgba(126, 34, 92, 0.48), transparent 55%),
+    radial-gradient(circle at 82% 28%, rgba(229, 184, 50, 0.14), transparent 45%),
+    linear-gradient(160deg, #2b0b2d 0%, #160618 60%, #0d030e 100%);
+
+  /* --- Espacamento e Layout --- */
+  --container-max: 1240px;
+  --transition-fast: 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   MODO CLARO ALTERNATIVO (Papel Editorial + Tinta Ameixa)
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-body: #f4efe6;
+  --bg-surface: #fbf8f2;
+  --bg-surface-alt: #eadfcd;
+  --bg-header: rgba(244, 239, 230, 0.94);
+  --text-main: #210823;
+  --text-muted: #5b3b5d;
+  --text-inverse: #140516;
+  --border-color: #210823;
+  --border-strong: #210823;
+  --color-primary: #e5b832;
+  --color-primary-hover: #d1a320;
+  --color-primary-soft: rgba(33, 8, 35, 0.08);
+  --color-danger: #b91c1c;
+  --color-success: #047857;
+  --shadow-sm: 3px 3px 0px #210823;
+  --shadow-md: 5px 5px 0px #210823;
+  --shadow-lg: 8px 8px 0px #210823;
+}

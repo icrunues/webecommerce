@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma Web Commerce completa de Informática: venda de hardware, softwares e hospedagem, prestação de serviços de TI e locação de equipamentos.">
+  <title>TechCore Commerce — Informática, Serviços & Locação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css?v=20261209">
+  <link rel="stylesheet" href="css/styles.css?v=20261209">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Barra superior informativa (personalizável em js/config.js) -->
+  <div class="topbar">
+    <div class="container topbar__content">
+      <span id="topbarMessage">Frete grátis simulado acima de R$ 499,00 | Cupom: TECH10</span>
+      <span id="topbarContact">Suporte & Vendas TI: (61) 99999-0000</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Página inicial">
+        <span class="brand__logo" id="brandBadge">TC</span>
+        <span>
+          <span id="brandName">TechCore Commerce</span>
+          <span class="brand__tagline" id="brandTagline">Hardware, Serviços de TI & Locação</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#inicio">Início</a></li>
+          <li><a class="nav__link" href="#ofertas">Ofertas</a></li>
+          <li><a class="nav__link" href="#catalogo">Catálogo</a></li>
+          <li><a class="nav__link" href="#servicos">Serviços</a></li>
+          <li><a class="nav__link" href="#locacao">Locação</a></li>
+          <li><a class="nav__link" href="#painel">Painel</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar modo claro e escuro" title="Alternar tema">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="authTrigger" aria-label="Acessar conta ou login">
+          <span aria-hidden="true">👤</span>
+          <span id="authLabel">Entrar</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartTrigger" aria-label="Abrir carrinho de compras">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-label">Carrinho</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ==================================================================
+         1. PAGINA INICIAL: BANNER PROMOCIONAL, PERFIS DE NEGOCIO E CATEGORIAS
+         ================================================================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__pill" id="heroPill">⚡ Soluções Completas em Tecnologia da Informação</span>
+          <h1 class="hero__title" id="heroTitle">Hardware, Serviços de TI e Locação em um só lugar.</h1>
+          <p class="hero__description" id="heroDescription">
+            Monte sua estação de trabalho, contrate assistência técnica especializada ou alugue notebooks e servidores com cálculo instantâneo.
+          </p>
+          <div class="hero__cta">
+            <a href="#catalogo" class="btn btn--primary">Explorar Catálogo</a>
+            <a href="#servicos" class="btn hero__btn-secondary">Solicitar Serviço</a>
+            <a href="#locacao" class="btn hero__btn-secondary">Alugar Equipamentos</a>
+          </div>
+          <div class="hero__stats" id="heroStats">
+            <div class="hero__stat"><strong>+120</strong><span>Itens e planos TI</span></div>
+            <div class="hero__stat"><strong>24h</strong><span>Suporte remoto ágil</span></div>
+            <div class="hero__stat"><strong>100%</strong><span>Responsivo e acessível</span></div>
+          </div>
+        </div>
+
+        <aside class="hero__showcase" aria-label="Destaques promocionais">
+          <div id="heroBannerCard" class="hero__slides"></div>
+          <div class="hero__slide-tabs" id="heroSlideDots" role="tablist" aria-label="Selecionar banner promocional"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Faixa com os 7 perfis de negocio exigidos pelo escopo -->
+    <section class="profiles-strip" aria-label="Perfis de negócio atendidos">
+      <div class="container">
+        <div class="profiles-grid" id="businessProfiles"></div>
+      </div>
+    </section>
+
+    <!-- Categorias -->
+    <section id="categorias" class="section">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Navegação Rápida</span>
+            <h2 class="section__title">Categorias da Plataforma</h2>
+            <p class="section__subtitle">Clique em uma categoria para filtrar automaticamente o catálogo ou navegar para o módulo desejado.</p>
+          </div>
+        </header>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Destaques e Produtos em Oferta -->
+    <section id="ofertas" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Oportunidades da Semana</span>
+            <h2 class="section__title">Destaques &amp; Produtos em Oferta</h2>
+            <p class="section__subtitle">Seleção especial com descontos exclusivos em hardware, softwares e hospedagem.</p>
+          </div>
+          <a href="#catalogo" class="btn btn--outline">Ver catálogo completo →</a>
+        </header>
+        <div class="products-grid" id="offersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. CATALOGO DE PRODUTOS
+         ================================================================== -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Loja Online</span>
+            <h2 class="section__title">Catálogo de Produtos</h2>
+            <p class="section__subtitle">Hardware, periféricos, licenças de software e planos de hospedagem com avaliações reais e descrição técnica.</p>
+          </div>
+        </header>
+
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="catalogFilters" role="group" aria-label="Filtrar produtos por categoria"></div>
+
+          <div class="search-controls">
+            <label for="searchInput" class="sr-only">Buscar produto</label>
+            <input type="search" id="searchInput" class="input input--search" placeholder="Buscar por nome ou especificação...">
+
+            <label for="sortSelect" class="sr-only">Ordenar produtos</label>
+            <select id="sortSelect" class="select">
+              <option value="featured">Mais relevantes</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="rating-desc">Melhor avaliação</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="catalogGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. PRESTACAO DE SERVICOS DE TI
+         ================================================================== -->
+    <section id="servicos" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Assistência Técnica &amp; Consultoria</span>
+            <h2 class="section__title">Serviços Especializados de TI</h2>
+            <p class="section__subtitle">Formatação, manutenção, redes, cabeamento, segurança, consultoria e suporte remoto com agendamento online.</p>
+          </div>
+        </header>
+
+        <div class="services-layout">
+          <div class="services-grid" id="servicesGrid"></div>
+
+          <aside class="panel-card" aria-label="Formulário de solicitação de serviço">
+            <h3>Solicitar / Agendar Serviço</h3>
+            <p class="section__subtitle" style="margin-bottom: 16px;">Preencha os dados para enviar seu chamado direto para o Painel do Cliente.</p>
+
+            <form id="serviceForm" class="form-grid">
+              <div class="form-field">
+                <label for="serviceType">Tipo de Serviço</label>
+                <select id="serviceType" class="select" required></select>
+              </div>
+              <div class="form-field">
+                <label for="serviceMode">Modalidade</label>
+                <select id="serviceMode" class="select" required>
+                  <option value="Presencial / Laboratório">Presencial / Laboratório</option>
+                  <option value="Atendimento no Local">Atendimento no Local</option>
+                  <option value="Suporte Remoto">Suporte Remoto</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="serviceDate">Data Preferencial</label>
+                <input type="date" id="serviceDate" class="input" required>
+              </div>
+              <div class="form-field">
+                <label for="serviceNotes">Descrição do Problema ou Demanda</label>
+                <textarea id="serviceNotes" class="textarea" rows="3" placeholder="Ex.: Notebook lento, precisa de SSD e formatação com backup..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">Confirmar Solicitação</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. LOCACAO DE EQUIPAMENTOS
+         ================================================================== -->
+    <section id="locacao" class="section">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Infraestrutura Sob Demanda</span>
+            <h2 class="section__title">Locação de Equipamentos</h2>
+            <p class="section__subtitle">Notebooks, projetores, servidores e roteadores corporativos. Escolha o período e adicione ao carrinho.</p>
+          </div>
+        </header>
+
+        <div class="products-grid" id="rentalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         7. PAINEL DO CLIENTE
+         ================================================================== -->
+    <section id="painel" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <div>
+            <span class="section__eyebrow">Área Exclusiva</span>
+            <h2 class="section__title">Painel do Cliente</h2>
+            <p class="section__subtitle" id="dashboardGreeting">Acompanhe seus pedidos, serviços agendados e mantenha seus dados cadastrais atualizados.</p>
+          </div>
+          <button type="button" class="btn btn--outline" id="dashboardLoginBtn">Gerenciar Conta</button>
+        </header>
+
+        <div class="dashboard-shell">
+          <div class="tabs" role="tablist" aria-label="Abas do painel do cliente">
+            <button type="button" class="tab-btn is-active" data-tab="orders" role="tab" aria-selected="true">📦 Meus Pedidos</button>
+            <button type="button" class="tab-btn" data-tab="services" role="tab" aria-selected="false">🛠️ Meus Serviços</button>
+            <button type="button" class="tab-btn" data-tab="profile" role="tab" aria-selected="false">👤 Dados Cadastrais</button>
+          </div>
+
+          <div id="dashboardContent"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__title" id="footerBrand">TechCore Commerce</h3>
+          <p id="footerAbout">
+            Plataforma acadêmica e de portfólio desenvolvida para a disciplina Programação para Web Designers (Sistemas para Internet — 3º Módulo).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Navegação</h4>
+          <ul class="footer__list">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#catalogo">Catálogo de Produtos</a></li>
+            <li><a href="#servicos">Prestação de Serviços</a></li>
+            <li><a href="#locacao">Locação de Equipamentos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Conta &amp; Suporte</h4>
+          <ul class="footer__list">
+            <li><a href="#painel">Painel do Cliente</a></li>
+            <li><button type="button" class="btn btn--sm btn--outline" id="footerOpenAuth" style="color:#fff;border-color:#475569;">Login / Cadastro</button></li>
+            <li><button type="button" class="btn btn--sm btn--outline" id="footerOpenCart" style="color:#fff;border-color:#475569;">Abrir Carrinho</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Autoria &amp; Disciplina</h4>
+          <ul class="footer__list" id="footerAuthorInfo">
+            <li>Curso: Sistemas para Internet (3º Módulo)</li>
+            <li>Professor: Rodrigo Luiz dos Santos</li>
+            <li>Aluno: <span id="studentName">Personalize em js/config.js</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span id="footerCopyright">© 2026 TechCore Commerce — Projeto Final de Web Commerce.</span>
+        <span>HTML5 • CSS3 • JavaScript • Responsivo &amp; Acessível</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop compartilhado -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- ==================================================================
+       5. DRAWER DO CARRINHO DE COMPRAS
+       ================================================================== -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer__header">
+      <h2 id="cartDrawerTitle">🛒 Carrinho de Compras</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Fechar carrinho">✕</button>
+    </div>
+
+    <div class="drawer__body" id="cartItemsContainer"></div>
+
+    <div class="drawer__footer">
+      <div class="form-field">
+        <label for="cepInput">Calcular Frete Fictício (CEP)</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="cepInput" class="input" placeholder="00000-000" maxlength="9" style="flex:1;">
+          <button type="button" class="btn btn--outline btn--sm" id="calcShippingBtn">Calcular</button>
+        </div>
+        <small id="shippingInfo" style="color:var(--text-muted);"></small>
+      </div>
+
+      <div class="form-field">
+        <label for="shippingMethod">Modalidade de Entrega</label>
+        <select id="shippingMethod" class="select">
+          <option value="economica">Econômica (5 dias úteis)</option>
+          <option value="expressa">Expressa (2 dias úteis)</option>
+          <option value="retirada">Retirar na Loja (Grátis)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="couponInput">Cupom de Desconto</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="couponInput" class="input" placeholder="Ex.: TECH10" style="flex:1;">
+          <button type="button" class="btn btn--ghost btn--sm" id="applyCouponBtn">Aplicar</button>
+        </div>
+      </div>
+
+      <div class="summary-line"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+      <div class="summary-line"><span>Desconto</span><strong id="cartDiscount">- R$ 0,00</strong></div>
+      <div class="summary-line"><span>Frete</span><strong id="cartShipping">R$ 0,00</strong></div>
+      <div class="summary-line summary-line--total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+
+      <button type="button" class="btn btn--primary btn--full" id="checkoutBtn">Finalizar Pedido</button>
+    </div>
+  </aside>
+
+  <!-- ==================================================================
+       6. MODAL DE LOGIN / CADASTRO / RECUPERACAO DE SENHA
+       ================================================================== -->
+  <div class="modal" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="authModalTitle">Acesso do Cliente</h2>
+        <button type="button" class="icon-btn" id="closeAuthBtn" aria-label="Fechar janela de login">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="tabs" id="authTabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-auth-tab="login">Entrar</button>
+          <button type="button" class="tab-btn" data-auth-tab="register">Cadastrar</button>
+          <button type="button" class="tab-btn" data-auth-tab="recover">Recuperar Senha</button>
+        </div>
+        <div id="authFormContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de detalhes do produto -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2 id="productModalTitle">Detalhes do Item</h2>
+        <button type="button" class="icon-btn" id="closeProductBtn" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="modal__body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Checkout Guiado (1. Conta -> 2. Endereço -> 3. Pagamento -> 4. Confirmação & Rastreio) -->
+  <div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal__dialog modal__dialog--wide">
+      <div class="modal__header">
+        <h2 id="checkoutModalTitle">Finalizar Compra</h2>
+        <button type="button" class="icon-btn" id="closeCheckoutBtn" aria-label="Fechar checkout">✕</button>
+      </div>
+      <div class="modal__body">
+        <ol class="checkout-steps" id="checkoutSteps" aria-label="Etapas do checkout"></ol>
+        <div id="checkoutBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts modulares (ES Modules funcionam perfeitamente em servidor local e GitHub Pages;
+       também funciona via script clássico para abrir direto por arquivo) -->
+  <script src="js/config.js?v=20261209"></script>
+  <script src="js/data/catalog.js?v=20261209"></script>
+  <script src="js/storage.js?v=20261209"></script>
+  <script src="js/app.js?v=20261209"></script>
+</body>
+</html>
